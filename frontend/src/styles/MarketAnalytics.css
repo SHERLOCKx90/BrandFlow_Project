@@ -1,0 +1,139 @@
+
+/* ---------- Theme Variables ---------- */
+:root {
+  --color-bg: #f6f8fa;
+  --color-card: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+
+  --color-purple: #8e44ad;
+  --color-blue: #3498db;
+  --color-green: #2ecc71;
+  --color-orange: #f39c12;
+
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(31,41,55,0.08);
+  --gap: 1rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f172a;
+    --color-card: #111827;
+    --color-text: #e5e7eb;
+    --color-muted: #9ca3af;
+    --color-border: #1f2937;
+    --shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+}
+
+/* ---------- Page ---------- */
+.ma-page {
+  padding: clamp(1rem, 2vw, 2rem);
+  background: var(--color-bg);
+  min-height: 100%;
+}
+
+/* ---------- Header ---------- */
+.ma-header {
+  margin-bottom: 1rem;
+}
+.ma-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+}
+.ma-subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+}
+
+/* ---------- Grid ---------- */
+.ma-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap);
+}
+
+/* Cards span defaults: 6/6 on desktop, stack on mobile */
+.ma-card {
+  grid-column: span 6;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* prevent overflow in flex children */
+}
+
+.ma-span-2 {
+  grid-column: span 12; /* full-width card (e.g., line chart) */
+}
+
+@media (max-width: 1024px) {
+  .ma-card { grid-column: span 12; }
+}
+
+/* ---------- Card Header ---------- */
+.ma-card-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ma-card-title {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ---------- Chart Wrapper ---------- */
+/* Let Chart.js be responsive by using CSS height; maintainAspectRatio: false in options */
+.chart-wrapper {
+  position: relative;
+  padding: 0.5rem 1rem 1rem;
+  height: clamp(220px, 30vh, 320px);  /* fluid height */
+}
+
+.chart-wrapper.tall {
+  height: clamp(280px, 36vh, 420px);
+}
+
+/* Prevent canvas from overflowing on small screens */
+.chart-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------- Utility ---------- */
+.ma-card.error {
+  border-color: #e74c3c;
+}
+
+/* Space for legends at bottom */
+.chart-wrapper .legend {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .ma-page {
+    padding: 0;
+    background: #fff;
+  }
+  .ma-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  .chart-wrapper {
+    height: 240px;
+  }
+}

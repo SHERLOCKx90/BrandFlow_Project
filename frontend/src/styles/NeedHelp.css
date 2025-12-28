@@ -1,0 +1,88 @@
+
+/* ===== NeedHelp Page Styling ===== */
+.help-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1d2228;
+}
+
+.help-title {
+  font-size: 3rem;
+  font-weight: medium;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.help-subtitle {
+  font-size: 1rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+
+.gradient-span {
+  font-size: 3rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #4f46e5, #f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.help-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); */
+}
+
+.help-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.help-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.help-card li {
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.help-card a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.help-card a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .help-title {
+    font-size: 1.6rem;
+  }
+  .help-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .help-title {
+    font-size: 1.4rem;
+  }
+  .help-subtitle {
+    font-size: 0.9rem;
+  }
+  .help-card h2 {
+    font-size: 1rem;
+  }
+}

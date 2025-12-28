@@ -1,0 +1,397 @@
+/* --- Market.css (Material-inspired 2D design, fully scoped) --- */
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial,
+    "Noto Sans";
+  color: #1d2228;
+  background: #fafafa;
+}
+
+.index-manual{
+  font-size: 12px;
+  font-family:'Courier New', Courier, monospace;
+  color:gray;
+}
+/* Design tokens */
+.market-shell {
+  --mdc-bg: #f5f7fa;
+  --mdc-surface: #ffffff;
+  --mdc-primary: #1976d2;
+  --mdc-on-primary: #ffffff;
+  --mdc-text: #1d2228;
+  --mdc-muted: #5f6b7a;
+  --mdc-border: #dde3ea;
+  --mdc-success: #2e7d32;
+  --mdc-warn: #ed6c02;
+}
+
+/* Layout shell */
+.market-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+
+
+/* Default: hide topbar (desktop first) */
+.market-shell .topbar {
+  display: none;
+}
+
+/* Tablet & Mobile: show and fix the topbar to the viewport top */
+@media (max-width: 901px) {
+  .market-shell .topbar {
+    display: flex;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    height: 56px;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: var(--mdc-surface);
+    border-bottom: 1px solid var(--mdc-border);
+    z-index: 1001; /* above sidebar & content */
+  }
+
+  /* Offset content so it doesn't render under the fixed topbar */
+  .market-shell .content-shell,
+  .market-shell .main {
+    padding-top: 56px;
+  }
+}
+
+.market-shell .hamburger {
+  background: #fff;
+  border: 1px solid var(--mdc-border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  line-height: 1;
+}
+.market-shell .hamburger:focus {
+  outline: 3px solid rgba(25, 118, 210, 0.3);
+}
+.market-shell .topbar-title {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+.market-shell .topbar-links {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+.market-shell .topbar-link {
+  color: var(--mdc-text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.market-shell .topbar-link:hover {
+  background: #f3f6fa;
+}
+
+.market-shell .content-shell {
+  display: flex;
+  min-height: calc(100vh - 56px);
+}
+.market-shell .content-shell .content-shell-side {
+  position: fixed;
+}
+.market-shell .main {
+  flex: 1;
+  padding: 16px;
+}
+
+/* Sidebar & overlay */
+
+/* Fixed sidebar (already done in your setup) */
+.market-shell .sidebar {
+  position: fixed; /* fixed instead of sticky */
+  left: 0;
+  /* top: 56px; */
+  width: 240px;
+  min-width: 240px;
+  height: calc(100vh - 56px);
+  z-index: 999;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--mdc-surface);
+  border-right: 1px solid var(--mdc-border);
+}
+
+/* On desktop, offset ALL siblings of .sidebar by its width */
+@media (min-width: 901px) {
+  .market-shell .sidebar ~ * {
+    margin-left: 240px; /* match sidebar width */
+  }
+}
+
+.market-shell .brand {
+  padding: 16px;
+  border-bottom: 1px solid var(--mdc-border);
+  font-weight: 700;
+}
+.market-shell .nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+.market-shell .nav-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--mdc-text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.market-shell .nav-item:hover {
+  background: #f3f6fa;
+}
+.market-shell .nav-item.active {
+  background: #e7f0fb;
+  color: #134a8e;
+  font-weight: 600;
+  border: 1px solid #cfe2f6;
+}
+
+/* Backdrop used by MarketSidebar */
+.market-shell .backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+  display: none;
+}
+.market-shell .backdrop.show {
+  display: block;
+}
+
+/* Primitives: card, button, inputs, table */
+.market-shell .card {
+  background: var(--mdc-surface);
+  border: 1px solid var(--mdc-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.market-shell .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.market-shell .card-title {
+  font-weight: 600;
+}
+.market-shell .muted {
+  color: var(--mdc-muted);
+  gap: 10px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.market-shell .link {
+  color: var(--mdc-primary);
+  text-decoration: none;
+}
+.market-shell .link:hover {
+  text-decoration: underline;
+}
+
+.market-shell .btn {
+  background: #000000;
+  color: white;
+  border: 1px solid var(--mdc-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+.market-shell .btn:hover {
+  background: #484848;
+}
+.market-shell .btn.primary {
+  background: var(--mdc-primary);
+  border-color: var(--mdc-primary);
+  color: var(--mdc-on-primary);
+}
+.market-shell .btn.success {
+  background: var(--mdc-success);
+  border-color: var(--mdc-success);
+  color: #fff;
+}
+.market-shell .btn.warn {
+  background: var(--mdc-warn);
+  border-color: var(--mdc-warn);
+  color: #fff;
+}
+.market-shell .btn.ghost {
+  background: transparent;
+  color: var(--mdc-primary);
+  border-color: var(--mdc-primary);
+}
+
+.market-shell .input,
+.market-shell .select {
+  width: 100%;
+  background: #fff;
+  color: var(--mdc-text);
+  border: 1px solid var(--mdc-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.market-shell .input:focus,
+.market-shell .select:focus {
+  outline: 3px solid rgba(25, 118, 210, 0.25);
+}
+
+.report-write{
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color:gray;
+}
+
+.market-shell .table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--mdc-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.market-shell .table th {
+  background: #f3f6fa;
+  color: var(--mdc-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--mdc-border);
+  padding: 10px;
+  text-align: left;
+}
+.market-shell .table td {
+  border-top: 1px solid var(--mdc-border);
+  padding: 10px;
+  text-align: left;
+}
+.market-shell .table tr:nth-child(even) td {
+  background: #fcfdff;
+}
+
+/* Chips */
+.market-shell .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--mdc-border);
+  background: #f7fafc;
+  color: var(--mdc-muted);
+}
+.market-shell .chip.live {
+  background: #e7f5e8;
+  border-color: #cbe7cd;
+  color: #2e7d32;
+}
+.market-shell .chip.paused {
+  background: #fff4e6;
+  border-color: #f7dfbf;
+  color: #ed6c02;
+}
+.market-shell .chip.draft {
+  background: #eef2f7;
+  border-color: #dfe6ee;
+  color: #5f6b7a;
+}
+
+/* Grid utility */
+.market-shell .grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 30px;
+}
+.market-shell .col-6 {
+  grid-column: span 6;
+}
+.market-shell .col-12 {
+  grid-column: span 12;
+}
+
+/* Modal (used by ViewCampaigns) */
+.market-shell .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: 2rem;
+}
+.market-shell .modal {
+  width: min(720px, 92vw);
+  background: #fff;
+  border: 1px solid var(--mdc-border);
+  border-radius: 12px;
+  padding: 10px 15px;
+}
+.market-shell .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 0px 20px;
+}
+.market-shell .modal-body {
+  display: grid;
+  gap: 12px;
+  padding: 10px 15px;
+}
+
+/* Mobile drawer & responsive tweaks */
+@media (max-width: 900px) {
+  .market-shell .sidebar {
+    position: fixed;
+    left: 0;
+    top: 56px;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    width: 80vw;
+    max-width: 320px;
+    z-index: 999;
+  }
+  .market-shell .sidebar.open {
+    transform: translateX(0);
+  }
+  .market-shell .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .market-shell .col-6,
+  .market-shell .col-12 {
+    grid-column: span 6;
+  }
+}
+
+.aside-help {
+  font-size: 1rem;
+  font-weight: medium;
+  color: gray;
+  display: flex;
+  flex-direction: row;
+  gap: 0.2rem;
+  justify-content: start;
+  align-items: start;
+  margin-left: 1.2rem;
+}

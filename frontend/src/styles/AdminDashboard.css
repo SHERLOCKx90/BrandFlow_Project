@@ -1,0 +1,192 @@
+
+.dashboard-container {
+  display: flex;
+  height: 100vh; 
+  width: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f1f5f9; 
+  overflow: hidden; 
+}
+
+.sidebar {
+  width: 160px;
+  background-color: #0f172a; 
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  flex-shrink: 0; 
+  box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.sidebar-top {
+  padding: 20px;
+}
+
+.brand-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #e2e8f0;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 15px;
+}
+
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #94a3b8;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+}
+
+.nav-link:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+
+.user-section {
+  background-color: #1e293b;
+  padding: 20px;
+  border-top: 1px solid #334155;
+}
+
+.user-details {
+  margin-bottom: 15px;
+}
+
+.user-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.user-name {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  margin-top: 2px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #ef4444; /* Red */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+}
+
+
+.main-content {
+  flex: 1; 
+  padding: 40px;
+  overflow-y: auto;
+  background-color: #f8fafc;
+}
+
+
+.campaign-container {
+  padding: 20px;
+}
+
+.campaign-table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  text-align: left;
+  border: 1px solid #ccc;
+}
+
+.campaign-table th, 
+.campaign-table td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.campaign-table thead {
+  background-color: #0f172a;
+  color: white;
+}
+
+.product-cell {
+  font-weight: bold;
+}
+
+.product-id {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.status-badge {
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.badge-pending {
+  background-color: #f59e0b;
+}
+
+.badge-approved {
+  background-color: #22c55e;
+}
+
+.badge-rejected {
+  background-color: #ef4444;
+}
+
+.badge-unknown {
+  background-color: #94a3b8;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-approve {
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.btn-reject {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.status-text {
+  color: #94a3b8;
+  font-style: italic;
+}
